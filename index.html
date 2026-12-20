@@ -352,6 +352,17 @@
   .page.in .rise:nth-child(4){transition-delay:.29s}
   .page.in .rise:nth-child(5){transition-delay:.37s}
 
+  /* ===== KT 猫贴纸 ===== */
+  .kitty{
+    display:block;width:118px;height:auto;
+    filter:drop-shadow(0 12px 22px rgba(210,120,165,.35)) drop-shadow(0 2px 0 rgba(255,255,255,.8));
+    animation:bob 4.6s ease-in-out infinite;
+    pointer-events:none;
+  }
+  .p0-kitty{margin:0 auto -20px;position:relative;z-index:2;width:clamp(96px,25vw,124px)}
+  .p4-kitty{margin:0 auto 8px;width:clamp(84px,21vw,108px)}
+  @keyframes bob{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-7px) rotate(2.5deg)}}
+
   /* ===== 粉色 KT 主题覆盖（内容沿用星河版） ===== */
   body{background:#ffdcec;color:#5c2542}
   .p1 .slogan{color:#c4669b}
@@ -404,8 +415,8 @@
   .cake-cap{color:rgba(120,60,95,.82)}
   .halo{background:radial-gradient(circle,rgba(255,150,196,.5),rgba(190,120,240,.18) 46%,transparent 68%)}
 
-  .closing{color:rgba(96,44,74,.86)}
-  .sig{color:rgba(130,66,102,.62)}
+  .p4 .closing,.closing{color:rgba(96,44,74,.88)}
+  .p4 .sig,.sig{color:rgba(130,66,102,.68)}
 
   .btn{color:#fff;box-shadow:0 14px 28px rgba(200,110,170,.38),inset 0 1px 0 rgba(255,255,255,.55)}
   .btn.ghost{
@@ -442,6 +453,7 @@
   <!-- ============ 场景 1：邀请卡 ============ -->
   <section class="page p0" id="p0">
     <div class="hint-top rise">A GIFT MADE OF STARLIGHT</div>
+    <img class="kitty p0-kitty" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/FtM0bko1po1dG2xjB0ocHDC2nfg" alt="">
     <div class="invite rise">
       <div class="dot">✦</div>
       <h2>这份惊喜，<br>等你亲手打开。</h2>
@@ -503,6 +515,7 @@
   <!-- ============ 场景 5：结尾 ============ -->
   <section class="page p4" id="p4">
     <div class="ph rise">T O &nbsp; Y O U</div>
+    <img class="kitty p4-kitty" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/FtM0bko1po1dG2xjB0ocHDC2nfg" alt="">
     <h1 class="big rise">生日快乐</h1>
     <div class="closing rise">这片星，今晚都归你<br>愿你以后每一次抬头，都被温柔照着</div>
     <div class="sig rise">2026.12.21 · 一直都在</div>
