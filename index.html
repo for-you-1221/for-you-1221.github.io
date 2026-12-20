@@ -196,8 +196,7 @@
   .card::before{content:"";position:absolute;inset:9px;border-radius:15px;border:1px solid rgba(224,150,190,.34);pointer-events:none}
 
   /* ================= 心形屏 ================= */
-  #s2 .btn{margin-top:22px}
-  #s4 .eyebrow{margin-bottom:52px}
+  #s3 .eyebrow{margin-bottom:52px}
 
   .heart-wrap{
     position:relative;flex:none;width:min(298px,78vw);height:min(298px,78vw);
@@ -362,10 +361,9 @@
   /* 小屏压缩 */
   @media (max-height:700px){
     .eyebrow{margin-bottom:14px}
-    #s4 .eyebrow{margin-bottom:34px}
+    #s3 .eyebrow{margin-bottom:34px}
     .heart-wrap{width:min(238px,64vw);height:min(238px,64vw)}
     .heart-core b{font-size:17px}
-    #s2 .btn{margin-top:16px}
     .k-end{width:64px;margin-bottom:0}
     .hb-title{font-size:30px;margin:2px 0 10px}
     .bless{font-size:12px;line-height:1.95}
@@ -422,24 +420,8 @@
     <button class="btn glass" data-next>收 下 愿 望</button>
   </section>
 
-  <!-- ================= 3 文字爱心 ================= -->
+  <!-- ================= 3 蛋糕 ================= -->
   <section class="screen" id="s2">
-    <div class="scene-bg" style="background-image:url('https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/GY26bxHbsoQ6dExtXnwcycKHnbb')"></div>
-    <div class="eyebrow rv">EVERY　DAY</div>
-    <div class="heart-wrap rv" id="heartWrap">
-      <div class="heart-chars" id="heartChars"></div>
-      <div class="heart-core">
-        <b>天天开心</b>
-        <i>be happy, always</i>
-      </div>
-    </div>
-    <p class="sub rv">愿你每天醒来都有值得高兴的小事，<br>笑起来眼睛还是弯的那种。</p>
-    <button class="btn rv" data-next>去 吹 蜡 烛</button>
-    <div class="spot k-wave"><img class="kitty" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/FtM0bko1po1dG2xjB0ocHDC2nfg" alt=""></div>
-  </section>
-
-  <!-- ================= 4 蛋糕 ================= -->
-  <section class="screen" id="s3">
     <div class="scene-bg" style="background-image:url('https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/GY26bxHbsoQ6dExtXnwcycKHnbb')"></div>
     <div class="eyebrow rv">CLOSE YOUR EYES</div>
     <div class="cake-wrap rv" id="cakeWrap">
@@ -452,8 +434,8 @@
     <button class="link hidden" id="toLetter">去 看 那 封 信 →</button>
   </section>
 
-  <!-- ================= 5 信 ================= -->
-  <section class="screen" id="s4">
+  <!-- ================= 4 信 ================= -->
+  <section class="screen" id="s3">
     <div class="scene-bg" style="background-image:url('https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/GY26bxHbsoQ6dExtXnwcycKHnbb')"></div>
     <div class="eyebrow rv">A LETTER FOR YOU</div>
     <div class="letter-wrap rv">
@@ -479,8 +461,8 @@
     <button class="link hidden" id="toEnd">去 最 后 一 页 →</button>
   </section>
 
-  <!-- ================= 6 结尾祝福 ================= -->
-  <section class="screen" id="s5">
+  <!-- ================= 5 结尾祝福 ================= -->
+  <section class="screen" id="s4">
     <div class="scene-bg" style="background-image:url('https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/GY26bxHbsoQ6dExtXnwcycKHnbb')"></div>
     <img class="kitty k-end rv" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/FtM0bko1po1dG2xjB0ocHDC2nfg" alt="">
     <h2 class="hb-title rv">happy birthday!</h2>
@@ -503,7 +485,7 @@
 
 </main>
 
-<div class="progress" id="progress"><i class="on"></i><i></i><i></i><i></i><i></i><i></i></div>
+<div class="progress" id="progress"><i class="on"></i><i></i><i></i><i></i><i></i></div>
 <div id="confetti"></div>
 
 <script>
@@ -626,47 +608,7 @@
     }
   })();
 
-  /* ---------- 3：用文字堆一颗爱心 ---------- */
-  var heartWrap = $("#heartWrap"), heartChars = $("#heartChars");
-  var WORDS = "天天开心快乐平安顺遂笑口常开";
-  function inHeart(x, y){
-    var a = x*x + y*y - 1;
-    return a*a*a - x*x*y*y*y <= 0;
-  }
-  (function buildHeart(){
-    var total = 220, placed = 0, guard = 0;
-    var INK = ["#e0578f","#ff8fb6","#c2417f","#ffa8c6"];
-    while(placed < total && guard < 90000){
-      guard++;
-      var x = Math.random()*2.36 - 1.18;
-      var y = Math.random()*2.26 - 1.0;
-      if(!inHeart(x, y)) continue;
-      var s = document.createElement("span");
-      if(Math.random() < 0.10){
-        s.textContent = "♡";
-        s.style.color = "#ff86b4";
-      }else{
-        s.textContent = WORDS.charAt(Math.floor(Math.random()*WORDS.length));
-        s.style.color = INK[Math.floor(Math.random()*INK.length)];
-      }
-      s.style.left = (50 + (x/1.18)*45).toFixed(2) + "%";
-      s.style.top  = (4 + ((1.26 - y)/2.26)*92).toFixed(2) + "%";
-      s.style.fontSize = (8 + Math.random()*3.4).toFixed(1) + "px";
-      s.style.opacity = (0.5 + Math.random()*0.48).toFixed(2);
-      s.style.animationDelay = (0.05 + Math.random()*0.5).toFixed(2) + "s";
-      heartChars.appendChild(s);
-      placed++;
-    }
-  })();
-  heartWrap.addEventListener("click", function(){
-    heartWrap.classList.remove("pop");
-    void heartWrap.offsetWidth;
-    heartWrap.classList.add("pop");
-    setTimeout(function(){ heartWrap.classList.remove("pop"); }, 700);
-    burst(heartWrap, ["♡","✦","✧"], 10);
-  });
-
-  /* ---------- 4：蜡烛 ---------- */
+  /* ---------- 3：蜡烛 ---------- */
   var cakeWrap = $("#cakeWrap"), cakeBtn = $("#cakeBtn"), cap = $("#cap"), toLetter = $("#toLetter");
   var step = 0;
   cakeBtn.addEventListener("click", function(){
@@ -689,7 +631,7 @@
   });
   toLetter.addEventListener("click", next);
 
-  /* ---------- 5：信 ---------- */
+  /* ---------- 4：信 ---------- */
   var letter = $("#letter"), lBody = $("#lBody"), toEnd = $("#toEnd");
   $("#lHead").addEventListener("click", function(){
     if(letter.classList.contains("open")) return;
@@ -699,7 +641,7 @@
   });
   toEnd.addEventListener("click", next);
 
-  /* ---------- 6：结尾 ---------- */
+  /* ---------- 5：结尾 ---------- */
   $("#moreBtn").addEventListener("click", function(){
     goto(1);
     burst($("#moreBtn"), ["✦","♡","✧"], 18);
