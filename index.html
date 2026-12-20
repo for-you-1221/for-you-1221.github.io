@@ -196,8 +196,8 @@
   .card::before{content:"";position:absolute;inset:9px;border-radius:15px;border:1px solid rgba(224,150,190,.34);pointer-events:none}
 
   /* ================= 心形屏 ================= */
-  #s2 .btn{margin-top:22px}
-  #s4 .eyebrow{margin-bottom:52px}
+  #s1 .btn{margin-top:22px}
+  #s3 .eyebrow{margin-bottom:52px}
 
   .heart-wrap{
     position:relative;flex:none;width:min(298px,78vw);height:min(298px,78vw);
@@ -362,10 +362,10 @@
   /* 小屏压缩 */
   @media (max-height:700px){
     .eyebrow{margin-bottom:14px}
-    #s4 .eyebrow{margin-bottom:34px}
+    #s3 .eyebrow{margin-bottom:34px}
     .heart-wrap{width:min(238px,64vw);height:min(238px,64vw)}
     .heart-core b{font-size:17px}
-    #s2 .btn{margin-top:16px}
+    #s1 .btn{margin-top:16px}
     .k-end{width:64px;margin-bottom:0}
     .hb-title{font-size:30px;margin:2px 0 10px}
     .bless{font-size:12px;line-height:1.95}
@@ -411,19 +411,8 @@
     <button class="btn glass" data-next>推 开 门</button>
   </section>
 
-  <!-- ================= 2 流星雨 ================= -->
+  <!-- ================= 2 文字爱心 ================= -->
   <section class="screen" id="s1">
-    <div class="scene-bg dark" style="background-image:url('https://aka.doubaocdn.com/s/sEaUvboUij')"></div>
-    <div class="stars" id="stars"></div>
-    <div class="meteors" id="meteors"></div>
-    <div class="eyebrow dt">M E T E O R　S H O W E R</div>
-    <h2 class="display2 dt">给宝宝的流星雨</h2>
-    <p class="greet-sub dt">抬头看一眼，<br>这些全是我替你许的。</p>
-    <button class="btn glass" data-next>收 下 愿 望</button>
-  </section>
-
-  <!-- ================= 3 文字爱心 ================= -->
-  <section class="screen" id="s2">
     <div class="scene-bg" style="background-image:url('https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/GY26bxHbsoQ6dExtXnwcycKHnbb')"></div>
     <div class="eyebrow rv">EVERY　DAY</div>
     <div class="heart-wrap rv" id="heartWrap">
@@ -438,8 +427,8 @@
     <div class="spot k-wave"><img class="kitty" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/FtM0bko1po1dG2xjB0ocHDC2nfg" alt=""></div>
   </section>
 
-  <!-- ================= 4 蛋糕 ================= -->
-  <section class="screen" id="s3">
+  <!-- ================= 3 蛋糕 ================= -->
+  <section class="screen" id="s2">
     <div class="scene-bg" style="background-image:url('https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/GY26bxHbsoQ6dExtXnwcycKHnbb')"></div>
     <div class="eyebrow rv">CLOSE YOUR EYES</div>
     <div class="cake-wrap rv" id="cakeWrap">
@@ -452,8 +441,8 @@
     <button class="link hidden" id="toLetter">去 看 那 封 信 →</button>
   </section>
 
-  <!-- ================= 5 信 ================= -->
-  <section class="screen" id="s4">
+  <!-- ================= 4 信 ================= -->
+  <section class="screen" id="s3">
     <div class="scene-bg" style="background-image:url('https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/GY26bxHbsoQ6dExtXnwcycKHnbb')"></div>
     <div class="eyebrow rv">A LETTER FOR YOU</div>
     <div class="letter-wrap rv">
@@ -479,8 +468,8 @@
     <button class="link hidden" id="toEnd">去 最 后 一 页 →</button>
   </section>
 
-  <!-- ================= 6 结尾祝福 ================= -->
-  <section class="screen" id="s5">
+  <!-- ================= 5 结尾祝福 ================= -->
+  <section class="screen" id="s4">
     <div class="scene-bg" style="background-image:url('https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/GY26bxHbsoQ6dExtXnwcycKHnbb')"></div>
     <img class="kitty k-end rv" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/FtM0bko1po1dG2xjB0ocHDC2nfg" alt="">
     <h2 class="hb-title rv">happy birthday!</h2>
@@ -497,13 +486,13 @@
     <div class="sig rv">2026.12.21 · 一直都在</div>
     <div class="actions rv">
       <button class="btn ghost" data-goto="0">再 看 一 遍</button>
-      <button class="btn" id="moreBtn">再 看 流 星 雨</button>
+      <button class="btn" id="moreBtn">再 看 那 颗 心</button>
     </div>
   </section>
 
 </main>
 
-<div class="progress" id="progress"><i class="on"></i><i></i><i></i><i></i><i></i><i></i></div>
+<div class="progress" id="progress"><i class="on"></i><i></i><i></i><i></i><i></i></div>
 <div id="confetti"></div>
 
 <script>
@@ -600,33 +589,7 @@
     }
   }
 
-  /* ---------- 星空 / 流星 ---------- */
-  (function buildSky(){
-    var mBox = $("#meteors"), sBox = $("#stars");
-    for(var i=0;i<16;i++){
-      var m = document.createElement("span");
-      m.className = "meteor";
-      m.style.left = (-18 + Math.random()*68).toFixed(1) + "%";
-      m.style.top = (-12 + Math.random()*56).toFixed(1) + "%";
-      m.style.width = (72 + Math.random()*90).toFixed(0) + "px";
-      m.style.animationDelay = (Math.random()*7).toFixed(2) + "s";
-      m.style.animationDuration = (2.6 + Math.random()*2.6).toFixed(2) + "s";
-      mBox.appendChild(m);
-    }
-    for(var j=0;j<46;j++){
-      var s = document.createElement("span");
-      var d = (1 + Math.random()*1.8).toFixed(1);
-      s.style.left = (Math.random()*100).toFixed(2) + "%";
-      s.style.top = (Math.random()*100).toFixed(2) + "%";
-      s.style.width = d + "px";
-      s.style.height = d + "px";
-      s.style.opacity = (0.25 + Math.random()*0.6).toFixed(2);
-      s.style.animationDelay = (Math.random()*3.4).toFixed(2) + "s";
-      sBox.appendChild(s);
-    }
-  })();
-
-  /* ---------- 3：用文字堆一颗爱心 ---------- */
+  /* ---------- 2：用文字堆一颗爱心 ---------- */
   var heartWrap = $("#heartWrap"), heartChars = $("#heartChars");
   var WORDS = "天天开心快乐平安顺遂笑口常开";
   function inHeart(x, y){
