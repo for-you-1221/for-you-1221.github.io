@@ -352,6 +352,67 @@
   .page.in .rise:nth-child(4){transition-delay:.29s}
   .page.in .rise:nth-child(5){transition-delay:.37s}
 
+  /* ===== 粉色 KT 主题覆盖（内容沿用星河版） ===== */
+  body{background:#ffdcec;color:#5c2542}
+  .p1 .slogan{color:#c4669b}
+  .sub span{color:#c2417f !important}
+  .bg-img{
+    background-image:url("https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/GY26bxHbsoQ6dExtXnwcycKHnbb");
+    background-position:center 32%;opacity:1;
+  }
+  .veil{
+    background:
+      radial-gradient(120% 72% at 50% 6%,rgba(255,255,255,.10) 0%,rgba(255,226,239,.20) 52%,rgba(255,206,228,.42) 100%),
+      linear-gradient(180deg,rgba(255,244,249,.26) 0%,rgba(255,232,243,.10) 42%,rgba(255,208,228,.34) 100%);
+  }
+  .stars i{background:#fff;box-shadow:0 0 6px rgba(255,255,255,.95),0 0 14px rgba(255,170,205,.75)}
+  .meteor{background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.95),rgba(255,180,214,0))}
+
+  .ph{color:rgba(150,78,118,.8)}
+  .ph::before,.ph::after{background:rgba(198,124,164,.55)}
+  .hint-top,.p0 .hint-top{color:rgba(150,78,118,.72)}
+  .tap{color:rgba(140,70,105,.62)}
+
+  .invite{
+    background:linear-gradient(165deg,rgba(255,255,255,.94),rgba(255,240,247,.88));
+    box-shadow:0 26px 60px rgba(214,132,175,.34),inset 0 1px 0 rgba(255,255,255,.9),0 0 0 1px rgba(255,255,255,.8);
+  }
+  .invite::after{background:radial-gradient(120% 70% at 50% -10%,rgba(255,143,182,.30),transparent 62%)}
+  .invite h2{color:#6d2c4e}
+  .invite p{color:rgba(120,58,94,.72)}
+  .invite .code{background:rgba(255,196,219,.32);border:1px solid rgba(210,124,168,.3);color:#7a3a5c}
+  .invite .code b{color:#c2417f}
+
+  h1.big{
+    background:linear-gradient(180deg,#ff9dbe 2%,#e0578f 44%,#9a5ce0 100%);
+    -webkit-background-clip:text;background-clip:text;
+    filter:drop-shadow(0 2px 0 rgba(255,255,255,.85)) drop-shadow(0 10px 26px rgba(200,120,170,.35));
+  }
+  .script{color:#e05a96;text-shadow:0 1px 0 rgba(255,255,255,.9),0 0 18px rgba(255,160,200,.55)}
+  .sub{color:rgba(96,44,74,.78)}
+  .counter{color:#b0457a}
+  .counter b{color:#6d2c4e}
+
+  .tool{
+    background:rgba(255,255,255,.76);color:#7a3a5c;
+    box-shadow:inset 0 0 0 1px rgba(210,140,178,.35),0 8px 18px rgba(210,140,178,.28);
+  }
+  .tool.on{color:#fff;background:linear-gradient(135deg,#ff8fb6,#a86bf0);box-shadow:0 10px 22px rgba(200,110,170,.4)}
+  .dots{background:rgba(255,255,255,.6);box-shadow:0 6px 16px rgba(210,140,178,.25)}
+  .dots i{background:rgba(180,120,160,.32)}
+
+  .cake-cap{color:rgba(120,60,95,.82)}
+  .halo{background:radial-gradient(circle,rgba(255,150,196,.5),rgba(190,120,240,.18) 46%,transparent 68%)}
+
+  .closing{color:rgba(96,44,74,.86)}
+  .sig{color:rgba(130,66,102,.62)}
+
+  .btn{color:#fff;box-shadow:0 14px 28px rgba(200,110,170,.38),inset 0 1px 0 rgba(255,255,255,.55)}
+  .btn.ghost{
+    background:rgba(255,255,255,.8);color:#7a2f5c;
+    box-shadow:inset 0 0 0 1px rgba(205,130,172,.45),0 10px 22px rgba(210,140,178,.22);
+  }
+
   @media (prefers-reduced-motion:reduce){
     *{animation-duration:.001ms !important;animation-iteration-count:1 !important}
   }
@@ -529,7 +590,7 @@
   var p1 = $("#p1"), placed = $("#placed"), cntEl = $("#cnt");
   var mode = "star", placedCount = 0;
   var CHARS = { star: "✦", heart: "♡", dust: "✧" };
-  var COLORS = { star: "#fff3cf", heart: "#ffb0cd", dust: "#d9c4ff" };
+  var COLORS = { star: "#ffb43a", heart: "#ff5f9e", dust: "#9d6cf0" };
   var SIZES = { star: [11, 19], heart: [12, 21], dust: [9, 15] };
 
   function addStar(x, y, kind){
