@@ -15,7 +15,6 @@
     --plum:#6d2c4e;
     --plum-s:rgba(96,44,74,.78);
     --vio:#9a5ce0;
-    --cream:rgba(255,255,255,.86);
     --sans:"Noto Sans SC","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
     --serif:"Noto Serif SC","Songti SC","STSong",serif;
     --script:"Great Vibes","Snell Roundhand","Segoe Script",cursive;
@@ -31,31 +30,20 @@
     touch-action:manipulation;
   }
 
-  /* ================= 背景 ================= */
-  .bg{position:absolute;inset:0;z-index:0;overflow:hidden;background:#ffdcec}
-  .bg-img{
-    position:absolute;inset:-6%;
-    background-image:url("https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/GY26bxHbsoQ6dExtXnwcycKHnbb");
-    background-size:cover;background-position:center 32%;
-    will-change:transform;
-    animation:drift 52s ease-in-out infinite alternate;
+  /* ================= 场景背景（每屏自带） ================= */
+  .scene-bg{
+    position:absolute;inset:0;z-index:-1;
+    background-position:center;background-size:cover;background-repeat:no-repeat;
   }
-  @keyframes drift{
-    0%{transform:scale(1.04) translate3d(0,0,0)}
-    100%{transform:scale(1.12) translate3d(-1.4%,-1%,0)}
+  .scene-bg.shade::after{
+    content:"";position:absolute;inset:0;
+    background:linear-gradient(180deg,rgba(26,16,48,.42) 0%,rgba(26,16,48,.06) 34%,rgba(26,16,48,.16) 66%,rgba(26,16,48,.52) 100%);
   }
-  .veil{
-    position:absolute;inset:0;
-    background:
-      radial-gradient(120% 66% at 50% 4%,rgba(255,255,255,.30) 0%,rgba(255,236,245,.12) 46%,rgba(255,206,228,.40) 100%),
-      linear-gradient(180deg,rgba(255,247,251,.30) 0%,rgba(255,232,243,.08) 40%,rgba(255,203,225,.40) 100%);
-  }
-  /* 顶部高光 + 底部压暗，让字更“立” */
-  .veil::after{
+  .scene-bg.dark::after{
     content:"";position:absolute;inset:0;
     background:
-      radial-gradient(80% 34% at 50% 0%,rgba(255,255,255,.42),transparent 70%),
-      linear-gradient(180deg,transparent 62%,rgba(214,120,166,.16) 100%);
+      radial-gradient(90% 60% at 50% 42%,rgba(10,14,38,.10),rgba(8,10,30,.62) 100%),
+      linear-gradient(180deg,rgba(8,10,30,.34),rgba(8,10,30,.12) 40%,rgba(8,10,30,.56));
   }
 
   /* ================= 舞台 ================= */
@@ -67,7 +55,8 @@
     text-align:center;
     opacity:0;visibility:hidden;pointer-events:none;
     transform:translateY(20px) scale(.985);
-    transition:opacity .66s cubic-bezier(.2,.65,.2,1),transform .78s cubic-bezier(.2,.65,.2,1),visibility .66s;
+    transition:opacity .8s cubic-bezier(.2,.65,.2,1),transform .9s cubic-bezier(.2,.65,.2,1),visibility .8s;
+    overflow:hidden;
   }
   .screen.active{opacity:1;visibility:visible;pointer-events:auto;transform:none}
   .screen.leave{transform:translateY(-16px) scale(.99)}
@@ -75,12 +64,11 @@
   /* 子元素依次浮现 */
   .rv{opacity:0;transform:translateY(14px);transition:opacity .9s cubic-bezier(.2,.65,.2,1),transform .9s cubic-bezier(.2,.65,.2,1)}
   .screen.active .rv{opacity:1;transform:none}
-  .screen.active .rv:nth-child(1){transition-delay:.10s}
-  .screen.active .rv:nth-child(2){transition-delay:.18s}
-  .screen.active .rv:nth-child(3){transition-delay:.26s}
-  .screen.active .rv:nth-child(4){transition-delay:.34s}
-  .screen.active .rv:nth-child(5){transition-delay:.42s}
-  .screen.active .rv:nth-child(6){transition-delay:.50s}
+  .screen.active .rv:nth-child(2){transition-delay:.10s}
+  .screen.active .rv:nth-child(3){transition-delay:.18s}
+  .screen.active .rv:nth-child(4){transition-delay:.26s}
+  .screen.active .rv:nth-child(5){transition-delay:.34s}
+  .screen.active .rv:nth-child(6){transition-delay:.42s}
 
   /* ================= 文字 ================= */
   .eyebrow{
@@ -90,6 +78,31 @@
     margin-bottom:22px;
   }
   .eyebrow::before,.eyebrow::after{content:"";width:18px;height:1px;background:rgba(198,124,164,.55)}
+  .eyebrow.dt{color:rgba(255,255,255,.82)}
+  .eyebrow.dt::before,.eyebrow.dt::after{background:rgba(255,255,255,.5)}
+
+  .dt{color:#fff;text-shadow:0 2px 20px rgba(10,14,40,.6),0 1px 3px rgba(10,14,40,.45)}
+  .greet{
+    font-family:var(--serif);font-weight:700;
+    font-size:clamp(26px,7.6vw,34px);
+    letter-spacing:.10em;line-height:1.6;
+    min-height:1.6em;
+  }
+  .greet-sub{
+    margin-top:16px;font-size:12.5px;line-height:2.1;letter-spacing:.12em;
+    max-width:300px;
+  }
+
+  /* 打字机 */
+  .type{display:inline-block;min-height:1em}
+  .type::after{
+    content:"";display:inline-block;width:2px;height:.94em;margin-left:5px;
+    vertical-align:-.1em;background:currentColor;opacity:.9;
+    animation:caret 1s steps(1) infinite;
+  }
+  .type.done::after{opacity:0;animation:none}
+  @keyframes caret{0%,49%{opacity:.9}50%,100%{opacity:0}}
+
   .display{
     font-family:var(--serif);font-weight:700;
     font-size:clamp(32px,9.6vw,42px);
@@ -99,46 +112,11 @@
     -webkit-text-fill-color:transparent;color:transparent;
     filter:drop-shadow(0 2px 0 rgba(255,255,255,.9)) drop-shadow(0 10px 24px rgba(200,120,170,.28));
   }
-  .script{font-family:var(--script);font-size:clamp(26px,7.6vw,34px);color:#e05a96;text-shadow:0 1px 0 rgba(255,255,255,.9)}
+  .display2{font-family:var(--serif);font-weight:700;font-size:clamp(23px,6.6vw,29px);letter-spacing:.12em;text-indent:.12em}
   .sub{
     margin-top:18px;font-size:12.5px;line-height:2.15;letter-spacing:.10em;
     color:var(--plum-s);max-width:300px;
   }
-  .sub b{font-weight:500;color:var(--rose-d)}
-
-  /* ================= 卡片 ================= */
-  .card{
-    position:relative;width:100%;max-width:312px;
-    padding:28px 22px 24px;
-    border-radius:22px;
-    background:linear-gradient(165deg,rgba(255,255,255,.92),rgba(255,240,247,.86));
-    box-shadow:0 26px 60px rgba(214,132,175,.34),inset 0 1px 0 rgba(255,255,255,.95),0 0 0 1px rgba(255,255,255,.8);
-    backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
-  }
-  .card::before{
-    content:"";position:absolute;inset:9px;border-radius:15px;
-    border:1px solid rgba(224,150,190,.34);pointer-events:none;
-  }
-  .card::after{
-    content:"";position:absolute;left:0;right:0;top:0;height:52%;border-radius:22px 22px 60% 60%;
-    background:radial-gradient(120% 90% at 50% 0%,rgba(255,143,182,.20),transparent 70%);
-    pointer-events:none;
-  }
-  .card h1{
-    font-family:var(--serif);font-weight:700;
-    font-size:clamp(26px,7.4vw,32px);line-height:1.5;letter-spacing:.08em;
-    color:var(--plum);
-  }
-  .card h1 em{font-style:normal;color:var(--rose-d)}
-  .card .lead{
-    margin-top:12px;font-size:12px;line-height:2.05;letter-spacing:.09em;
-    color:rgba(120,58,94,.78);
-  }
-  .meta{
-    margin-top:18px;display:flex;align-items:center;justify-content:center;gap:9px;
-    font-size:11px;letter-spacing:.2em;color:#b0457a;
-  }
-  .meta i{width:3px;height:3px;border-radius:50%;background:rgba(196,102,155,.6)}
 
   /* ================= 按钮 ================= */
   .btn{
@@ -147,7 +125,7 @@
     background:linear-gradient(135deg,#ff9dbe,#a86bf0);
     color:#fff;font-family:var(--sans);font-weight:500;
     font-size:12.5px;letter-spacing:.26em;text-indent:.26em;
-    box-shadow:0 14px 28px rgba(200,110,170,.38),inset 0 1px 0 rgba(255,255,255,.55);
+    box-shadow:0 14px 28px rgba(120,60,140,.34),inset 0 1px 0 rgba(255,255,255,.55);
     transition:transform .28s,box-shadow .28s,opacity .28s;
   }
   .btn:active{transform:scale(.96)}
@@ -155,6 +133,11 @@
   .btn.ghost{
     background:rgba(255,255,255,.82);color:#7a2f5c;
     box-shadow:inset 0 0 0 1px rgba(205,130,172,.45),0 10px 22px rgba(210,140,178,.22);
+  }
+  .btn.glass{
+    background:rgba(255,255,255,.20);color:#fff;
+    box-shadow:inset 0 0 0 1px rgba(255,255,255,.6),0 12px 26px rgba(10,14,40,.3);
+    backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
   }
   .btn[disabled]{opacity:.45}
   .link{
@@ -172,18 +155,50 @@
     animation:bob 4.8s ease-in-out infinite;
   }
   @keyframes bob{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-7px) rotate(2.4deg)}}
-  .k-cover{width:clamp(96px,25vw,120px);margin:0 auto -18px;position:relative;z-index:2}
-  .k-end{width:clamp(84px,21vw,104px);margin-bottom:8px}
+  .k-end{width:clamp(72px,18vw,90px);margin-bottom:4px}
   .spot{position:absolute;pointer-events:none;z-index:4}
   .k-wave{right:-2px;top:66px;width:clamp(56px,15vw,68px);transform:rotate(9deg);opacity:.95}
   .k-cake{left:-20px;bottom:-2px;width:clamp(58px,16vw,70px);transform:rotate(-8deg)}
   .k-letter{right:-4px;top:-54px;width:clamp(64px,18vw,78px);transform:rotate(7deg)}
 
-  /* ================= 心形屏 ================= */
-  #s1 .btn{margin-top:22px}
-  #s3 .eyebrow{margin-bottom:52px}
+  /* ================= 星空 / 流星 ================= */
+  .stars,.meteors{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+  .stars span{
+    position:absolute;border-radius:50%;background:#fff;
+    box-shadow:0 0 6px rgba(210,230,255,.9);
+    animation:tw 3.6s ease-in-out infinite;
+  }
+  @keyframes tw{0%,100%{opacity:.25;transform:scale(.8)}50%{opacity:1;transform:scale(1.15)}}
+  .meteor{
+    position:absolute;height:1.6px;border-radius:999px;
+    background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.95));
+    filter:drop-shadow(0 0 6px rgba(190,220,255,.85));
+    opacity:0;
+    animation-name:shoot;
+    animation-timing-function:linear;
+    animation-iteration-count:infinite;
+  }
+  @keyframes shoot{
+    0%{opacity:0;transform:rotate(28deg) translate3d(0,0,0) scaleX(.35)}
+    6%{opacity:1;transform:rotate(28deg) translate3d(0,0,0) scaleX(1)}
+    52%{opacity:.95}
+    72%,100%{opacity:0;transform:rotate(28deg) translate3d(34vw,18vw,0) scaleX(.9)}
+  }
 
-  /* ================= 文字爱心 ================= */
+  /* ================= 卡片 / 信 ================= */
+  .card{
+    position:relative;width:100%;max-width:312px;
+    padding:28px 22px 24px;border-radius:22px;
+    background:linear-gradient(165deg,rgba(255,255,255,.92),rgba(255,240,247,.86));
+    box-shadow:0 26px 60px rgba(214,132,175,.34),inset 0 1px 0 rgba(255,255,255,.95),0 0 0 1px rgba(255,255,255,.8);
+    backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  }
+  .card::before{content:"";position:absolute;inset:9px;border-radius:15px;border:1px solid rgba(224,150,190,.34);pointer-events:none}
+
+  /* ================= 心形屏 ================= */
+  #s2 .btn{margin-top:22px}
+  #s4 .eyebrow{margin-bottom:52px}
+
   .heart-wrap{
     position:relative;flex:none;width:min(298px,78vw);height:min(298px,78vw);
     margin:0 0 2px;
@@ -264,15 +279,11 @@
   .letter{
     width:100%;
     background:linear-gradient(170deg,#fffdfb,#fff2f7 58%,#f8efff);
-    border-radius:20px;
-    padding:22px 20px 8px;
+    border-radius:20px;padding:22px 20px 8px;
     box-shadow:0 28px 56px rgba(180,110,150,.42),inset 0 0 0 1px rgba(255,255,255,.9);
-    text-align:left;overflow:hidden;position:relative;
-    color:#43304f;
+    text-align:left;overflow:hidden;position:relative;color:#43304f;
   }
-  .letter::before{
-    content:"";position:absolute;inset:8px;border:1px dashed rgba(190,140,200,.32);border-radius:13px;pointer-events:none;
-  }
+  .letter::before{content:"";position:absolute;inset:8px;border:1px dashed rgba(190,140,200,.32);border-radius:13px;pointer-events:none}
   .l-head{display:flex;align-items:center;gap:11px;padding-bottom:12px;cursor:pointer}
   .l-seal{
     width:34px;height:34px;border-radius:50%;flex:0 0 auto;
@@ -294,23 +305,34 @@
   .l-inner p{margin-bottom:.55em}
   .l-sign{margin-top:12px;text-align:right;font-size:12px;color:#a9558c}
 
-  /* ================= 结尾 ================= */
-  .closing{margin-top:18px;font-size:12.5px;line-height:2.2;letter-spacing:.14em;color:rgba(96,44,74,.88);max-width:300px}
-  .sig{margin-top:20px;font-size:10.5px;letter-spacing:.26em;color:rgba(130,66,102,.66)}
-  .actions{margin-top:26px;display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+  /* ================= 结尾祝福 ================= */
+  .hb-title{
+    font-family:var(--script);
+    font-size:clamp(32px,9.4vw,42px);line-height:1.2;
+    color:#e0578f;
+    text-shadow:0 2px 0 rgba(255,255,255,.92),0 10px 24px rgba(224,87,143,.28);
+    margin:6px 0 14px;
+  }
+  .bless{
+    font-size:12.5px;line-height:2.05;letter-spacing:.14em;
+    color:rgba(120,58,94,.9);
+  }
+  .bless b{display:inline-block;margin-top:4px;font-weight:600;color:#c2417f;font-size:13.5px;letter-spacing:.16em}
+  .sig{margin-top:16px;font-size:10.5px;letter-spacing:.26em;color:rgba(130,66,102,.66)}
+  .actions{margin-top:20px;display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
 
   /* ================= 进度 ================= */
   .progress{
     position:fixed;right:10px;top:50%;transform:translateY(-50%);
-    z-index:20;display:flex;flex-direction:column;gap:8px;
+    z-index:20;display:flex;flex-direction:column;gap:7px;
     padding:9px 6px;border-radius:999px;
-    background:rgba(255,255,255,.58);
+    background:rgba(255,255,255,.55);
     box-shadow:0 6px 16px rgba(210,140,178,.24);
     backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
     pointer-events:none;
   }
   .progress i{width:4px;height:4px;border-radius:50%;background:rgba(180,120,160,.34);transition:all .45s cubic-bezier(.2,.7,.2,1)}
-  .progress i.on{height:15px;border-radius:3px;background:linear-gradient(180deg,#ffb7d2,#b57bff);box-shadow:0 0 10px rgba(255,160,200,.8)}
+  .progress i.on{height:14px;border-radius:3px;background:linear-gradient(180deg,#ffb7d2,#b57bff);box-shadow:0 0 10px rgba(255,160,200,.8)}
 
   /* ================= 音乐 ================= */
   .bgm-btn{
@@ -337,25 +359,25 @@
     100%{transform:translate(var(--dx),var(--dy)) scale(1) rotate(var(--rt));opacity:0}
   }
 
-  /* 小屏（iPhone SE 这类 667 高）压缩留白，保证一屏放得下 */
+  /* 小屏压缩 */
   @media (max-height:700px){
     .eyebrow{margin-bottom:14px}
-    #s3 .eyebrow{margin-bottom:34px}
+    #s4 .eyebrow{margin-bottom:34px}
     .heart-wrap{width:min(238px,64vw);height:min(238px,64vw)}
     .heart-core b{font-size:17px}
-    #s1 .btn{margin-top:16px}
-    .card{padding:22px 18px 18px}
-    .card h1{font-size:24px}
-    .card .lead{font-size:11.5px;line-height:1.95}
-    .k-cover{width:92px;margin-bottom:-14px}
+    #s2 .btn{margin-top:16px}
+    .k-end{width:64px;margin-bottom:0}
+    .hb-title{font-size:30px;margin:2px 0 10px}
+    .bless{font-size:12px;line-height:1.95}
+    .bless b{font-size:12.8px}
+    .sig{margin-top:12px}
+    .actions{margin-top:16px}
     .cake{width:min(234px,62vw)}
     .cap{margin-top:12px;font-size:11px}
     .letter{padding:18px 18px 6px}
     .l-inner{font-size:12.5px;line-height:1.95}
     .k-letter{width:58px;top:-46px}
-    .closing{font-size:12px;line-height:2.05;margin-top:14px}
-    .k-end{width:80px;margin-bottom:4px}
-    .actions{margin-top:20px}
+    .greet-sub{font-size:11.5px;margin-top:12px}
   }
 
   @media (prefers-reduced-motion:reduce){
@@ -370,33 +392,39 @@
   1. 名字 / 称呼：搜索「宝宝」
   2. 年龄：搜索「19」
   3. 日期：搜索「2026.12.21」
-  4. 信：搜索「见字如面」
-  5. 音乐：搜索「MELODY」，旋律音高与时值都在那张表里
+  4. 第一屏打字内容：搜索 data-text
+  5. 信：搜索「见字如面」
+  6. 最后祝福：搜索「生日祝福你」
+  7. 音乐：搜索「MELODY」，旋律音高与时值都在那张表里
 -->
-
-<div class="bg">
-  <div class="bg-img"></div>
-  <div class="veil"></div>
-</div>
 
 <button class="bgm-btn off" id="bgmBtn" aria-label="背景音乐开关">♪</button>
 
 <main class="deck" id="deck">
 
-  <!-- ================= 1 封面 ================= -->
+  <!-- ================= 1 云海 · 打字问候 ================= -->
   <section class="screen active" id="s0">
-    <div class="eyebrow rv">A LITTLE GIFT　·　2026.12.21</div>
-    <img class="kitty k-cover rv" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/FtM0bko1po1dG2xjB0ocHDC2nfg" alt="">
-    <div class="card rv">
-      <h1><em>19</em> 岁<br>生日快乐</h1>
-      <p class="lead">今天把一整片粉色的云借给了你。<br>愿望、蜡烛，还有一只不太听话的猫。</p>
-      <div class="meta"><span>2026.12.21</span><i></i><span>FOR YOU</span></div>
-      <button class="btn wide" data-next>打 开</button>
-    </div>
+    <div class="scene-bg shade" style="background-image:url('https://aka.doubaocdn.com/s/lKx55bZmDM')"></div>
+    <div class="eyebrow dt">2 0 2 6　·　1 2　·　2 1</div>
+    <h1 class="greet dt"><span class="type" data-text="宝宝，生日快乐！"></span></h1>
+    <p class="greet-sub dt">19 岁，今天所有风都往你这边吹。</p>
+    <button class="btn glass" data-next>推 开 门</button>
   </section>
 
-  <!-- ================= 2 心形祝福 ================= -->
+  <!-- ================= 2 流星雨 ================= -->
   <section class="screen" id="s1">
+    <div class="scene-bg dark" style="background-image:url('https://aka.doubaocdn.com/s/sEaUvboUij')"></div>
+    <div class="stars" id="stars"></div>
+    <div class="meteors" id="meteors"></div>
+    <div class="eyebrow dt">M E T E O R　S H O W E R</div>
+    <h2 class="display2 dt">给宝宝的流星雨</h2>
+    <p class="greet-sub dt">抬头看一眼，<br>这些全是我替你许的。</p>
+    <button class="btn glass" data-next>收 下 愿 望</button>
+  </section>
+
+  <!-- ================= 3 文字爱心 ================= -->
+  <section class="screen" id="s2">
+    <div class="scene-bg" style="background-image:url('https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/GY26bxHbsoQ6dExtXnwcycKHnbb')"></div>
     <div class="eyebrow rv">EVERY　DAY</div>
     <div class="heart-wrap rv" id="heartWrap">
       <div class="heart-chars" id="heartChars"></div>
@@ -410,8 +438,9 @@
     <div class="spot k-wave"><img class="kitty" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/FtM0bko1po1dG2xjB0ocHDC2nfg" alt=""></div>
   </section>
 
-  <!-- ================= 3 蛋糕 ================= -->
-  <section class="screen" id="s2">
+  <!-- ================= 4 蛋糕 ================= -->
+  <section class="screen" id="s3">
+    <div class="scene-bg" style="background-image:url('https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/GY26bxHbsoQ6dExtXnwcycKHnbb')"></div>
     <div class="eyebrow rv">CLOSE YOUR EYES</div>
     <div class="cake-wrap rv" id="cakeWrap">
       <div class="halo"></div>
@@ -423,8 +452,9 @@
     <button class="link hidden" id="toLetter">去 看 那 封 信 →</button>
   </section>
 
-  <!-- ================= 4 信 ================= -->
-  <section class="screen" id="s3">
+  <!-- ================= 5 信 ================= -->
+  <section class="screen" id="s4">
+    <div class="scene-bg" style="background-image:url('https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/GY26bxHbsoQ6dExtXnwcycKHnbb')"></div>
     <div class="eyebrow rv">A LETTER FOR YOU</div>
     <div class="letter-wrap rv">
       <div class="spot k-letter"><img class="kitty" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/FtM0bko1po1dG2xjB0ocHDC2nfg" alt=""></div>
@@ -449,22 +479,31 @@
     <button class="link hidden" id="toEnd">去 最 后 一 页 →</button>
   </section>
 
-  <!-- ================= 5 结尾 ================= -->
-  <section class="screen" id="s4">
-    <div class="eyebrow rv">T O　Y O U</div>
+  <!-- ================= 6 结尾祝福 ================= -->
+  <section class="screen" id="s5">
+    <div class="scene-bg" style="background-image:url('https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/GY26bxHbsoQ6dExtXnwcycKHnbb')"></div>
     <img class="kitty k-end rv" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/FtM0bko1po1dG2xjB0ocHDC2nfg" alt="">
-    <h2 class="display rv">生日快乐</h2>
-    <p class="closing rv">今天是你的 19 岁。<br>愿你以后每一次抬头，都有云，有光。</p>
+    <h2 class="hb-title rv">happy birthday!</h2>
+    <p class="bless rv">
+      生日祝福你<br>
+      好事追着你<br>
+      温暖陪着你<br>
+      病魔躲着你<br>
+      万事顺着你<br>
+      痛苦远离你<br>
+      开心跟着你<br>
+      <b>有事我罩你！</b>
+    </p>
     <div class="sig rv">2026.12.21 · 一直都在</div>
     <div class="actions rv">
       <button class="btn ghost" data-goto="0">再 看 一 遍</button>
-      <button class="btn" id="moreBtn">再 看 那 颗 心</button>
+      <button class="btn" id="moreBtn">再 看 流 星 雨</button>
     </div>
   </section>
 
 </main>
 
-<div class="progress" id="progress"><i class="on"></i><i></i><i></i><i></i><i></i></div>
+<div class="progress" id="progress"><i class="on"></i><i></i><i></i><i></i><i></i><i></i></div>
 <div id="confetti"></div>
 
 <script>
@@ -478,6 +517,24 @@
   var dots = $$("#progress i");
   var cur = 0, busy = false;
 
+  function typeIn(el){
+    var full = el.getAttribute("data-text") || "";
+    if(!full) return;
+    if(el._t) clearInterval(el._t);
+    el.textContent = "";
+    el.classList.remove("done");
+    var i = 0;
+    el._t = setInterval(function(){
+      i++;
+      el.textContent = full.slice(0, i);
+      if(i >= full.length){
+        clearInterval(el._t);
+        el._t = null;
+        el.classList.add("done");
+      }
+    }, 135);
+  }
+
   function show(i){
     if(i < 0) i = 0;
     if(i > screens.length - 1) i = screens.length - 1;
@@ -487,18 +544,27 @@
     });
     dots.forEach(function(d, k){ d.classList.toggle("on", k === i); });
     cur = i;
+    var act = screens[i];
+    if(act){
+      $$(".type", act).forEach(function(el){
+        if(el._t) clearInterval(el._t);
+        el.textContent = "";
+        el.classList.remove("done");
+        setTimeout(function(){ typeIn(el); }, 520);
+      });
+    }
   }
   function next(){
     if(busy) return;
     busy = true;
     show(cur + 1);
-    setTimeout(function(){ busy = false; }, 620);
+    setTimeout(function(){ busy = false; }, 680);
   }
   function goto(i){
     if(busy) return;
     busy = true;
     show(i);
-    setTimeout(function(){ busy = false; }, 620);
+    setTimeout(function(){ busy = false; }, 680);
   }
 
   $$("[data-next]").forEach(function(b){ b.addEventListener("click", next); });
@@ -534,7 +600,33 @@
     }
   }
 
-  /* ---------- 2：用文字堆一颗爱心 ---------- */
+  /* ---------- 星空 / 流星 ---------- */
+  (function buildSky(){
+    var mBox = $("#meteors"), sBox = $("#stars");
+    for(var i=0;i<16;i++){
+      var m = document.createElement("span");
+      m.className = "meteor";
+      m.style.left = (-18 + Math.random()*68).toFixed(1) + "%";
+      m.style.top = (-12 + Math.random()*56).toFixed(1) + "%";
+      m.style.width = (72 + Math.random()*90).toFixed(0) + "px";
+      m.style.animationDelay = (Math.random()*7).toFixed(2) + "s";
+      m.style.animationDuration = (2.6 + Math.random()*2.6).toFixed(2) + "s";
+      mBox.appendChild(m);
+    }
+    for(var j=0;j<46;j++){
+      var s = document.createElement("span");
+      var d = (1 + Math.random()*1.8).toFixed(1);
+      s.style.left = (Math.random()*100).toFixed(2) + "%";
+      s.style.top = (Math.random()*100).toFixed(2) + "%";
+      s.style.width = d + "px";
+      s.style.height = d + "px";
+      s.style.opacity = (0.25 + Math.random()*0.6).toFixed(2);
+      s.style.animationDelay = (Math.random()*3.4).toFixed(2) + "s";
+      sBox.appendChild(s);
+    }
+  })();
+
+  /* ---------- 3：用文字堆一颗爱心 ---------- */
   var heartWrap = $("#heartWrap"), heartChars = $("#heartChars");
   var WORDS = "天天开心快乐平安顺遂笑口常开";
   function inHeart(x, y){
@@ -574,7 +666,7 @@
     burst(heartWrap, ["♡","✦","✧"], 10);
   });
 
-  /* ---------- 3：蜡烛 ---------- */
+  /* ---------- 4：蜡烛 ---------- */
   var cakeWrap = $("#cakeWrap"), cakeBtn = $("#cakeBtn"), cap = $("#cap"), toLetter = $("#toLetter");
   var step = 0;
   cakeBtn.addEventListener("click", function(){
@@ -597,7 +689,7 @@
   });
   toLetter.addEventListener("click", next);
 
-  /* ---------- 4：信 ---------- */
+  /* ---------- 5：信 ---------- */
   var letter = $("#letter"), lBody = $("#lBody"), toEnd = $("#toEnd");
   $("#lHead").addEventListener("click", function(){
     if(letter.classList.contains("open")) return;
@@ -607,7 +699,7 @@
   });
   toEnd.addEventListener("click", next);
 
-  /* ---------- 5：结尾 ---------- */
+  /* ---------- 6：结尾 ---------- */
   $("#moreBtn").addEventListener("click", function(){
     goto(1);
     burst($("#moreBtn"), ["✦","♡","✧"], 18);
