@@ -363,6 +363,15 @@
   .p4-kitty{margin:0 auto 8px;width:clamp(84px,21vw,108px)}
   @keyframes bob{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-7px) rotate(2.5deg)}}
 
+  /* 其余三屏的猫（外层定位，内层管浮动，避免 transform 打架） */
+  .kitty-spot{position:absolute;pointer-events:none;z-index:3}
+  .kitty-spot .kitty{width:100%}
+  .p1-kitty{top:50px;right:6px;width:clamp(58px,16vw,72px);transform:rotate(8deg);opacity:.95}
+  .p2-kitty{left:-22px;bottom:-2px;width:clamp(58px,16vw,72px);transform:rotate(-8deg);z-index:3;opacity:.97}
+  .p3-kitty{right:-6px;top:-56px;width:clamp(64px,18vw,80px);transform:rotate(7deg);z-index:4}
+  .letter-holder{position:relative;width:100%;max-width:330px;display:flex;justify-content:center}
+  .letter-holder .letter{max-width:100%}
+
   /* ===== 粉色 KT 主题覆盖（内容沿用星河版） ===== */
   body{background:#ffdcec;color:#5c2542}
   .p1 .slogan{color:#c4669b}
@@ -467,6 +476,7 @@
   <!-- ============ 场景 2：星河（可亲手搭配） ============ -->
   <section class="page p1" id="p1">
     <div class="placed" id="placed"></div>
+    <div class="kitty-spot p1-kitty"><img class="kitty" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/FtM0bko1po1dG2xjB0ocHDC2nfg" alt=""></div>
     <div class="slogan rise">HAPPY BIRTHDAY</div>
     <h1 class="big rise">生日快乐</h1>
     <div class="script rise">Happy Birthday</div>
@@ -485,6 +495,7 @@
     <div class="ph rise">闭 上 眼 睛</div>
     <div class="cake-wrap rise" id="cakeWrap">
       <div class="halo"></div>
+      <div class="kitty-spot p2-kitty"><img class="kitty" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/FtM0bko1po1dG2xjB0ocHDC2nfg" alt=""></div>
       <img class="cake-img" id="cakeImg" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/LVaBbUBCtoepp6xoNSKc1yjOnBc" alt="">
     </div>
     <div class="cake-cap rise" id="cakeCap">三根蜡烛，刚好够许三个愿</div>
@@ -494,7 +505,9 @@
   <!-- ============ 场景 4：一封信 ============ -->
   <section class="page p3" id="p3">
     <div class="ph rise">写 给 你 的</div>
-    <div class="letter rise" id="letter">
+    <div class="letter-holder rise">
+    <div class="kitty-spot p3-kitty"><img class="kitty" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/FtM0bko1po1dG2xjB0ocHDC2nfg" alt=""></div>
+    <div class="letter" id="letter">
       <div class="l-head" id="lHead">
         <div class="l-seal">贺</div>
         <div class="l-who">宝贝 · 生日快乐</div>
@@ -509,6 +522,7 @@
           <p class="l-sign">生日快乐 ♡<br>—— 一直在的人</p>
         </div>
       </div>
+    </div>
     </div>
   </section>
 
