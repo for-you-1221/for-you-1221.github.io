@@ -372,6 +372,25 @@
   .letter-holder{position:relative;width:100%;max-width:330px;display:flex;justify-content:center}
   .letter-holder .letter{max-width:100%}
 
+  /* ===== 背景音乐开关 ===== */
+  .bgm-btn{
+    position:fixed;top:12px;right:12px;z-index:30;
+    width:36px;height:36px;border-radius:50%;border:0;padding:0;
+    display:flex;align-items:center;justify-content:center;
+    background:rgba(255,255,255,.74);
+    box-shadow:0 6px 16px rgba(200,120,160,.3),inset 0 0 0 1px rgba(255,255,255,.9);
+    backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+    color:#c2417f;font-size:15px;line-height:1;
+    transition:color .3s,background .3s;
+  }
+  .bgm-btn.off{color:rgba(160,110,140,.42)}
+  .bgm-btn.off::after{
+    content:"";position:absolute;left:9px;right:9px;top:50%;height:1px;
+    background:currentColor;transform:rotate(-38deg);
+  }
+  .bgm-btn.on{animation:noteBeat 2.6s ease-in-out infinite}
+  @keyframes noteBeat{0%,100%{transform:scale(1)}50%{transform:scale(1.09)}}
+
   /* ===== 粉色 KT 主题覆盖（内容沿用星河版） ===== */
   body{background:#ffdcec;color:#5c2542}
   .p1 .slogan{color:#c4669b}
@@ -445,6 +464,7 @@
   1. 名字：搜索「宝贝」
   2. 日期：搜索「2026.12.21」
   3. 信：搜索「见字如面」
+  4. 音乐：搜索「bgm」
 -->
 
 <div class="bg">
@@ -456,21 +476,23 @@
 </div>
 <div class="stars" id="stars"></div>
 <div id="confetti"></div>
+<audio id="bgm" loop preload="auto" playsinline webkit-playsinline src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/BwBabYpPfoYznXxfgaccriPMnZb"></audio>
+<button class="bgm-btn off" id="bgmBtn" aria-label="背景音乐开关">♪</button>
 
 <div class="scroller" id="scroller">
 
   <!-- ============ 场景 1：邀请卡 ============ -->
   <section class="page p0" id="p0">
-    <div class="hint-top rise">A GIFT MADE OF STARLIGHT</div>
+    <div class="hint-top rise">A LITTLE BIRTHDAY GIFT</div>
     <img class="kitty p0-kitty" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/FtM0bko1po1dG2xjB0ocHDC2nfg" alt="">
     <div class="invite rise">
       <div class="dot">✦</div>
-      <h2>这份惊喜，<br>等你亲手打开。</h2>
-      <p>我用一整片夜空做了个生日礼物，<br>星星还没摆好，等你来放。</p>
+      <h2>今天是你的日子，<br>整片夜空都归你了。</h2>
+      <p>星星摆好了，蜡烛插好了，<br>连猫都跑来给你过生日。</p>
       <div class="code"><span>2026.12.21　·　生日限定</span><b>星 河</b></div>
       <button class="btn wide" id="openBtn">打 开</button>
     </div>
-    <div class="tap">轻 触 开 启</div>
+    <div class="tap">轻 触 开 启　·　有 音 乐</div>
   </section>
 
   <!-- ============ 场景 2：星河（可亲手搭配） ============ -->
@@ -480,7 +502,7 @@
     <div class="slogan rise">HAPPY BIRTHDAY</div>
     <h1 class="big rise">生日快乐</h1>
     <div class="script rise">Happy Birthday</div>
-    <p class="sub rise">把生日快乐，<br>做成一片可以亲手搭配的星河。<br><span style="color:rgba(255,194,216,.85)">点一下夜空，就多一颗星。</span></p>
+    <p class="sub rise">把生日快乐，<br>做成一片能亲手搭配的星河。<br><span style="color:rgba(255,194,216,.85)">点一下夜空就多一颗星，<br>你挂多少颗，我就许多少个愿。</span></p>
     <div class="counter rise">你已经点亮了<b id="cnt">0</b>颗星</div>
     <div class="next"><button class="btn ghost" id="toCake">去 吹 蜡 烛 →</button></div>
     <div class="tools" id="tools">
@@ -498,7 +520,7 @@
       <div class="kitty-spot p2-kitty"><img class="kitty" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/FtM0bko1po1dG2xjB0ocHDC2nfg" alt=""></div>
       <img class="cake-img" id="cakeImg" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/LVaBbUBCtoepp6xoNSKc1yjOnBc" alt="">
     </div>
-    <div class="cake-cap rise" id="cakeCap">三根蜡烛，刚好够许三个愿</div>
+    <div class="cake-cap rise" id="cakeCap">三根蜡烛：一根许你，一根许我们，一根许明天</div>
     <button class="btn rise" id="cakeBtn">点 亮 蜡 烛</button>
   </section>
 
@@ -516,9 +538,9 @@
       <div class="l-body" id="lBody">
         <div class="l-inner">
           <p>见字如面。</p>
-          <p>今天是你生日，我把整片夜空都借来了——一层一层铺成星河，再把最好看的那几颗挑出来，放在你名字旁边。</p>
+          <p>今天你生日。我没什么大本事，就把一整片粉色的夜空借了过来，一颗一颗摆好，还偷偷放了只猫，让它替我陪着你。</p>
           <p>这一年你辛苦了。你总说自己没什么了不起的，可在我这里，你是把普通日子过出光的人。</p>
-          <p>新的一岁，愿你想要的都拥有，得不到的都释怀。累了就靠过来，剩下的路我们慢慢走。</p>
+          <p>新的一岁，愿你想要的都拥有，得不到的都释怀；想吃就吃，想睡就睡，想撒个娇也有人接着。</p>
           <p class="l-sign">生日快乐 ♡<br>—— 一直在的人</p>
         </div>
       </div>
@@ -671,13 +693,13 @@
     if(step === 0){
       cakeWrap.classList.add("lit");
       cakeWrap.classList.remove("out");
-      cakeCap.textContent = "蜡烛亮了，愿望可以开始排队了";
+      cakeCap.textContent = "蜡烛亮了，愿望排队等着上天";
       cakeBtn.textContent = "许 好 愿，吹 灭 它";
       step = 1;
     }else if(step === 1){
       cakeWrap.classList.remove("lit");
       cakeWrap.classList.add("out");
-      cakeCap.textContent = "呼——愿望已经飞上天了";
+      cakeCap.textContent = "呼——愿望已经飞上天了，接收中…";
       cakeBtn.textContent = "愿 望 已 寄 出 ♡";
       cakeBtn.setAttribute("disabled","disabled");
       burst($("#cakeImg"), ["✦","♡","✧","♥"], 32);
@@ -692,6 +714,38 @@
     letter.classList.add("open");
     lBody.style.maxHeight = lBody.scrollHeight + 26 + "px";
   });
+
+  /* ---------- 背景音乐 ---------- */
+  var bgm = $("#bgm"), bgmBtn = $("#bgmBtn"), fadeId = null;
+  function setBgmBtn(){ bgmBtn.className = "bgm-btn " + (bgm.paused ? "off" : "on"); }
+  function fadeTo(v, ms){
+    if(fadeId) clearInterval(fadeId);
+    var from = bgm.volume, steps = Math.max(1, Math.round(ms / 60)), k = 0;
+    fadeId = setInterval(function(){
+      k++;
+      var nv = from + (v - from) * (k / steps);
+      bgm.volume = nv > 1 ? 1 : (nv < 0 ? 0 : nv);
+      if(k >= steps){ clearInterval(fadeId); fadeId = null; }
+    }, 60);
+  }
+  function playBgm(){
+    if(!bgm.paused) return;
+    try{ bgm.volume = 0; }catch(e){}
+    var p = bgm.play();
+    if(p && p.then){ p.then(function(){ fadeTo(.5, 1800); }).catch(function(){}); }
+    else { fadeTo(.5, 1800); }
+    setBgmBtn();
+  }
+  bgm.addEventListener("play", setBgmBtn);
+  bgm.addEventListener("pause", setBgmBtn);
+  bgmBtn.addEventListener("click", function(e){
+    e.stopPropagation();
+    if(bgm.paused){ playBgm(); }
+    else { fadeTo(0, 400); setTimeout(function(){ bgm.pause(); }, 430); }
+  });
+  document.addEventListener("click", function(){ playBgm(); }, { once: true });
+  document.addEventListener("touchstart", function(){ playBgm(); }, { once: true, passive: true });
+  playBgm();
 
   /* ---------- 场景 5 ---------- */
   $("#againBtn").addEventListener("click", function(){ goPage(0); });
