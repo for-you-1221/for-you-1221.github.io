@@ -733,8 +733,16 @@
     e.stopPropagation();
     if(!musicOn) playMusic(); else pauseMusic();
   });
-  document.addEventListener("touchstart", function(){ playMusic(); }, { once: true, passive: true });
-  document.addEventListener("mousedown", function(){ playMusic(); }, { once: true });
+  /* 首次任意点击/触摸自动开音乐；点在 ♪ 上则交给按钮自己处理，避免一开一关 */
+  function firstGesture(e){
+    var t = e.target;
+    if(t && t.closest && t.closest("#bgmBtn")) return;
+    playMusic();
+    document.removeEventListener("touchstart", firstGesture);
+    document.removeEventListener("mousedown", firstGesture);
+  }
+  document.addEventListener("touchstart", firstGesture, { passive: true });
+  document.addEventListener("mousedown", firstGesture);
 
   show(0);
 })();
