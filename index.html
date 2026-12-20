@@ -32,7 +32,7 @@
   }
 
   /* ================= 背景 ================= */
-  .bg{position:fixed;inset:0;z-index:0;overflow:hidden;background:#ffdcec}
+  .bg{position:absolute;inset:0;z-index:0;overflow:hidden;background:#ffdcec}
   .bg-img{
     position:absolute;inset:-6%;
     background-image:url("https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/GY26bxHbsoQ6dExtXnwcycKHnbb");
@@ -179,34 +179,58 @@
   .k-cake{left:-20px;bottom:-2px;width:clamp(58px,16vw,70px);transform:rotate(-8deg)}
   .k-letter{right:-4px;top:-54px;width:clamp(64px,18vw,78px);transform:rotate(7deg)}
 
-  /* ================= 云海屏 ================= */
-  #s1 .meta{margin-top:26px}
-  #s1 .meta b{font-size:15px;font-weight:600;color:var(--rose-d);margin:0 3px}
-  #s1 .btn{margin-top:26px}
+  /* ================= 心形屏 ================= */
+  #s1 .btn{margin-top:22px}
   #s3 .eyebrow{margin-bottom:52px}
-  .tap-hint{
-    position:absolute;left:0;right:0;bottom:calc(30px + env(safe-area-inset-bottom));
-    font-size:10.5px;letter-spacing:.28em;text-indent:.28em;
-    color:rgba(140,70,105,.52);
-    animation:breathe 3.2s ease-in-out infinite;
-  }
-  @keyframes breathe{0%,100%{opacity:.35;transform:translateY(0)}50%{opacity:.82;transform:translateY(-3px)}}
 
-  /* ================= 云海光点 ================= */
-  .orbs{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:1}
-  .orb{
-    position:absolute;border-radius:50%;
-    transform:translate(-50%,-50%);
-    background:radial-gradient(circle,#fff 0%,var(--c) 42%,rgba(255,255,255,0) 72%);
-    box-shadow:0 0 18px var(--c),0 0 42px var(--c);
-    animation:orbIn .6s cubic-bezier(.2,.8,.3,1) both,orbBreathe 4.4s ease-in-out infinite .7s;
+  /* ================= 文字爱心 ================= */
+  .heart-wrap{
+    position:relative;flex:none;width:min(298px,78vw);height:min(298px,78vw);
+    margin:0 0 2px;
+    animation:beat 4.2s ease-in-out infinite;
   }
-  @keyframes orbIn{
-    0%{opacity:0;transform:translate(-50%,-50%) scale(.15)}
-    55%{opacity:1;transform:translate(-50%,-50%) scale(1.2)}
-    100%{opacity:.95;transform:translate(-50%,-50%) scale(1)}
+  .heart-wrap.pop{animation:heartTap .62s ease-out}
+  @keyframes beat{
+    0%,100%{transform:scale(1)}
+    14%{transform:scale(1.045)}
+    28%{transform:scale(1.005)}
+    42%{transform:scale(1.03)}
+    56%{transform:scale(1)}
   }
-  @keyframes orbBreathe{0%,100%{opacity:.72}50%{opacity:1}}
+  @keyframes heartTap{0%{transform:scale(1.05)}45%{transform:scale(1.11)}100%{transform:scale(1)}}
+  .heart-chars{position:absolute;inset:0;pointer-events:none}
+  .heart-chars span{
+    position:absolute;
+    transform:translate(-50%,-50%) scale(1);
+    font-size:10px;line-height:1;color:#e0578f;
+    text-shadow:0 0 7px rgba(255,186,220,.95);
+    animation:charIn .85s cubic-bezier(.2,.8,.3,1) both;
+  }
+  @keyframes charIn{
+    from{opacity:0;transform:translate(-50%,-50%) scale(.3)}
+    to{transform:translate(-50%,-50%) scale(1)}
+  }
+  .heart-core{
+    position:absolute;left:50%;top:50%;transform:translate(-50%,-54%);
+    width:100%;text-align:center;pointer-events:none;
+  }
+  .heart-core::before{
+    content:"";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+    width:74%;height:60%;border-radius:50%;
+    background:radial-gradient(ellipse at center,rgba(255,255,255,.86) 0%,rgba(255,246,251,.6) 46%,rgba(255,255,255,0) 72%);
+    filter:blur(5px);z-index:-1;
+  }
+  .heart-core b{
+    display:block;font-family:var(--serif);font-weight:700;
+    font-size:clamp(18px,5.2vw,22px);letter-spacing:.16em;text-indent:.16em;
+    color:#c2417f;
+    text-shadow:0 0 10px rgba(255,255,255,.95),0 1px 6px rgba(255,255,255,.9);
+  }
+  .heart-core i{
+    display:block;margin-top:2px;font-family:var(--script);font-style:normal;
+    font-size:12.5px;letter-spacing:.06em;color:#e0578f;
+    text-shadow:0 0 8px rgba(255,255,255,.95);
+  }
 
   /* ================= 蛋糕 ================= */
   .cake-wrap{position:relative;display:flex;flex-direction:column;align-items:center;margin-top:4px}
@@ -317,11 +341,13 @@
   @media (max-height:700px){
     .eyebrow{margin-bottom:14px}
     #s3 .eyebrow{margin-bottom:34px}
+    .heart-wrap{width:min(238px,64vw);height:min(238px,64vw)}
+    .heart-core b{font-size:17px}
+    #s1 .btn{margin-top:16px}
     .card{padding:22px 18px 18px}
     .card h1{font-size:24px}
     .card .lead{font-size:11.5px;line-height:1.95}
     .k-cover{width:92px;margin-bottom:-14px}
-    #s1 .btn{margin-top:20px}
     .cake{width:min(234px,62vw)}
     .cap{margin-top:12px;font-size:11px}
     .letter{padding:18px 18px 6px}
@@ -367,19 +393,20 @@
       <div class="meta"><span>2026.12.21</span><i></i><span>FOR YOU</span></div>
       <button class="btn wide" data-next>打 开</button>
     </div>
-    <div class="sig rv">轻触开始　·　有音乐</div>
   </section>
 
-  <!-- ================= 2 云海 ================= -->
+  <!-- ================= 2 心形祝福 ================= -->
   <section class="screen" id="s1">
-    <div class="orbs" id="orbs"></div>
-    <div class="eyebrow rv">MAKE A WISH</div>
-    <h2 class="display rv">点亮一片云</h2>
-    <div class="script rv">Light up the cloud</div>
-    <p class="sub rv">点一下屏幕，云上就多亮一点。<br>你点多少下，我就替你记多少个愿。</p>
-    <div class="meta rv">已经亮了 <b id="cnt">0</b> 点</div>
+    <div class="eyebrow rv">EVERY　DAY</div>
+    <div class="heart-wrap rv" id="heartWrap">
+      <div class="heart-chars" id="heartChars"></div>
+      <div class="heart-core">
+        <b>天天开心</b>
+        <i>be happy, always</i>
+      </div>
+    </div>
+    <p class="sub rv">愿你每天醒来都有值得高兴的小事，<br>笑起来眼睛还是弯的那种。</p>
     <button class="btn rv" data-next>去 吹 蜡 烛</button>
-    <div class="tap-hint">轻 触 屏 幕　·　多 亮 一 点</div>
     <div class="spot k-wave"><img class="kitty" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/FtM0bko1po1dG2xjB0ocHDC2nfg" alt=""></div>
   </section>
 
@@ -410,10 +437,11 @@
         <div class="l-body" id="lBody">
           <div class="l-inner">
             <p>见字如面。</p>
-            <p>19 岁了。这一年你辛苦了，你总说自己没什么了不起的，可在我这里，你是能把普通日子过出光的人。</p>
-            <p>新的一岁，愿你想要的都拥有，得不到的都释怀；想去的地方都能到，想做的事都能成，喜欢的人和事都不被辜负。</p>
-            <p>累了就往我这边靠。剩下的路还长，我们慢慢走。</p>
-            <p class="l-sign">19 岁生日快乐 ♡<br>—— 一直在的人</p>
+            <p>19 岁了。新的一岁，愿你被生活温柔地对待：想说的话有人听，想做的事有回音，走夜路的时候也总有一盏灯亮着。</p>
+            <p>愿你不用再一个人扛。累的时候可以什么都不做，就靠着我发会儿呆；难过的时候也不用先想好怎么解释，我接着你就是了。</p>
+            <p>我可能不太会说漂亮话，但你想往前冲，我托着你；你想停一停，我就陪着你。你随时都可以回头，你的身后一直有人。</p>
+            <p>别怕，也别急。日子慢慢过，我一直都在。</p>
+            <p class="l-sign">19 岁生日快乐 ♡<br>—— 爱你的我</p>
           </div>
         </div>
       </article>
@@ -426,11 +454,11 @@
     <div class="eyebrow rv">T O　Y O U</div>
     <img class="kitty k-end rv" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/FtM0bko1po1dG2xjB0ocHDC2nfg" alt="">
     <h2 class="display rv">生日快乐</h2>
-    <p class="closing rv">今天是你的 19 岁。<br>愿你以后每一次抬头，都有云，有光，有我。</p>
+    <p class="closing rv">今天是你的 19 岁。<br>愿你以后每一次抬头，都有云，有光。</p>
     <div class="sig rv">2026.12.21 · 一直都在</div>
     <div class="actions rv">
       <button class="btn ghost" data-goto="0">再 看 一 遍</button>
-      <button class="btn" id="moreBtn">再 点 一 片 云</button>
+      <button class="btn" id="moreBtn">再 看 那 颗 心</button>
     </div>
   </section>
 
@@ -506,37 +534,45 @@
     }
   }
 
-  /* ---------- 2：点亮一片云 ---------- */
-  var s1 = $("#s1"), orbs = $("#orbs"), cntEl = $("#cnt");
-  var COLORS = ["#ffd9a0","#ff9dbe","#c9a5ff","#ffffff"];
-  var lit = 0;
-  function addOrb(x, y){
-    var d = 12 + Math.random()*18;
-    var o = document.createElement("span");
-    o.className = "orb";
-    o.style.left = x + "px";
-    o.style.top = y + "px";
-    o.style.width = d.toFixed(0) + "px";
-    o.style.height = d.toFixed(0) + "px";
-    o.style.setProperty("--c", COLORS[Math.floor(Math.random()*COLORS.length)]);
-    o.style.animationDelay = "0s," + (Math.random()*1.2).toFixed(2) + "s";
-    orbs.appendChild(o);
-    lit++;
-    cntEl.textContent = lit;
+  /* ---------- 2：用文字堆一颗爱心 ---------- */
+  var heartWrap = $("#heartWrap"), heartChars = $("#heartChars");
+  var WORDS = "天天开心快乐平安顺遂笑口常开";
+  function inHeart(x, y){
+    var a = x*x + y*y - 1;
+    return a*a*a - x*x*y*y*y <= 0;
   }
-  s1.addEventListener("click", function(e){
-    if(e.target.closest(".btn") || e.target.closest("button")) return;
-    var r = s1.getBoundingClientRect();
-    addOrb(e.clientX - r.left, e.clientY - r.top);
-  });
-  /* 预置几颗当氛围（不计数） */
-  (function seed(){
-    var w = window.innerWidth, hh = window.innerHeight;
-    for(var i=0;i<7;i++){
-      addOrb(w*(0.12 + Math.random()*0.76), hh*(0.14 + Math.random()*0.66));
+  (function buildHeart(){
+    var total = 220, placed = 0, guard = 0;
+    var INK = ["#e0578f","#ff8fb6","#c2417f","#ffa8c6"];
+    while(placed < total && guard < 90000){
+      guard++;
+      var x = Math.random()*2.36 - 1.18;
+      var y = Math.random()*2.26 - 1.0;
+      if(!inHeart(x, y)) continue;
+      var s = document.createElement("span");
+      if(Math.random() < 0.10){
+        s.textContent = "♡";
+        s.style.color = "#ff86b4";
+      }else{
+        s.textContent = WORDS.charAt(Math.floor(Math.random()*WORDS.length));
+        s.style.color = INK[Math.floor(Math.random()*INK.length)];
+      }
+      s.style.left = (50 + (x/1.18)*45).toFixed(2) + "%";
+      s.style.top  = (4 + ((1.26 - y)/2.26)*92).toFixed(2) + "%";
+      s.style.fontSize = (8 + Math.random()*3.4).toFixed(1) + "px";
+      s.style.opacity = (0.5 + Math.random()*0.48).toFixed(2);
+      s.style.animationDelay = (0.05 + Math.random()*0.5).toFixed(2) + "s";
+      heartChars.appendChild(s);
+      placed++;
     }
-    lit = 0; cntEl.textContent = lit;
   })();
+  heartWrap.addEventListener("click", function(){
+    heartWrap.classList.remove("pop");
+    void heartWrap.offsetWidth;
+    heartWrap.classList.add("pop");
+    setTimeout(function(){ heartWrap.classList.remove("pop"); }, 700);
+    burst(heartWrap, ["♡","✦","✧"], 10);
+  });
 
   /* ---------- 3：蜡烛 ---------- */
   var cakeWrap = $("#cakeWrap"), cakeBtn = $("#cakeBtn"), cap = $("#cap"), toLetter = $("#toLetter");
